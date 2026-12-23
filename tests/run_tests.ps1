@@ -11,7 +11,7 @@ if ($Out -eq '') { $Out = Join-Path $root 'out' }
 New-Item -ItemType Directory -Force $Out | Out-Null
 Set-Location $root
 
-& $Compiler build tests/test_webview.tg --release --path $root -o (Join-Path $Out 'test_webview.exe')
+& $Compiler build tests/test_webview.tg --release --path $root --path (Join-Path (Split-Path -Parent $root) 'tigr_win32') -o (Join-Path $Out 'test_webview.exe')
 if ($LASTEXITCODE -ne 0) { Write-Host "build failed: tests/test_webview.tg"; exit 1 }
 
 $scratch = Join-Path $Out 'test_work'
